@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -40,6 +41,7 @@ public class PlayerScript : MonoBehaviour
     {
         // Get a card, use deal card to assign sprite and value to card on table
        int cardValue = deckScript.DealCard(hand[cardIndex].GetComponent<CardScript>());
+       Debug.Log("Card value is :" + cardValue);
        // Show card in game screen
        hand[cardIndex].GetComponent<Renderer>().enabled = true; 
        //Add card value to running total of the hand

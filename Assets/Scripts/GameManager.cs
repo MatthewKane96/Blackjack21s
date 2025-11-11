@@ -12,7 +12,7 @@ public class GameManager : MonoBehaviour
     public Button hitBtn;
     public Button stayBtn;
     
-    private int standClicks = 0;
+    public int standClicks = 0;
     
     //Access the Player and Dealers script
     public PlayerScript playerScript;
@@ -31,7 +31,9 @@ public class GameManager : MonoBehaviour
         
     private void DealClicked()
     {
+        GameObject.Find("Deck").GetComponent<DeckScript>().Shuffle();
         playerScript.StartHand();
+        dealerScript.StartHand();
     }
 
     private object BetClicked()

@@ -6,8 +6,8 @@ using UnityEngine;
 public class DeckScript : MonoBehaviour
 {
     public Sprite[] cardSprites;
-    public int[] cardValues = new int[53];
-    public int currentIndex = 0;
+    int[] cardValues = new int[53];
+    int currentIndex = 0;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -28,9 +28,9 @@ public class DeckScript : MonoBehaviour
             // If there is a remainder after x/13 then remainder
             // is used as the value, unless over 10, then use 10
             if (num > 10 || num ==0)
-                {
+            {
                 num = 10;
-                }
+            }
             cardValues[i] = num++;
         }
         currentIndex = 1;
@@ -41,15 +41,17 @@ public class DeckScript : MonoBehaviour
         // Standard array data swapping technique
         for (int i = cardValues.Length - 1; i > 0; --i)
         {
-            int j = Mathf.FloorToInt(Random.Range(0.0f,1.0f)* cardValues.Length-1) + 1;
+            int j = Mathf.FloorToInt(Random.Range(0.0f,1.0f) * (cardValues.Length - 1)) + 1;
             Sprite face = cardSprites[j];
+            cardSprites[i] = cardSprites[j]; 
             cardSprites[j]  = face;
             
             int value = cardValues[i];
             cardValues[i] = cardValues[j];
             cardValues[j] = value;
         }
-        
+
+        currentIndex = 1;
     }
 
     public int DealCard(CardScript cardScript)

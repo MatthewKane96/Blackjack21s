@@ -41,7 +41,7 @@ public class PlayerScript : MonoBehaviour
     {
         // Get a card, use deal card to assign sprite and value to card on table
        int cardValue = deckScript.DealCard(hand[cardIndex].GetComponent<CardScript>());
-       Debug.Log("Card value is :" + cardValue);
+       //Debug.Log("Card value is :" + cardValue);
        // Show card in game screen
        hand[cardIndex].GetComponent<Renderer>().enabled = true; 
        //Add card value to running total of the hand
@@ -52,8 +52,8 @@ public class PlayerScript : MonoBehaviour
            aceList.Add(hand[cardIndex].GetComponent<CardScript>());
        }
         // Check if we should use an 11 instead of a 1
-       // AceCheck();
+       //AceCheck();
        cardIndex++;
        return handValue;
     }
-}
+    }

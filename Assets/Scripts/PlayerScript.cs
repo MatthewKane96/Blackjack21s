@@ -1,0 +1,57 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PlayerScript : MonoBehaviour
+{
+    //  --- This script is for BOTH the player and the dealer
+    
+    // Get other scripts
+    public CardScript cardScript;
+    public DeckScript deckScript;
+    
+    // Total Value of the player / dealer's hand
+    public int handValue = 0;
+    
+    // Betting Currency (Chips / Money) 
+    private int credits = 1000;
+    
+    // Array of card objects on the table
+    public GameObject[] hand;
+    //Index of next card to be turned over
+    public int cardIndex = 0;
+    // Tracking aces for 1 to 11 conversions
+    List<CardScript> aceList = new List<CardScript>();
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public void StartHand()
+    {
+        GetCard();
+        GetCard();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+    
+    // Add a hand to the player / dealer's hand
+    public int GetCard()
+    {
+        // Get a card, use deal card to assign sprite and value to card on table
+       int cardValue = deckScript.DealCard(hand[cardIndex].GetComponent<CardScript>());
+       // Show card in game screen
+       hand[cardIndex].GetComponent<Renderer>().enabled = true; 
+       //Add card value to running total of the hand
+       handValue += cardValue;
+       //If card value is 1, it is an ace
+       if (cardValue == 1)
+       {
+           aceList.Add(hand[cardIndex].GetComponent<CardScript>());
+       }
+        // Check if we should use an 11 instead of a 1
+       // AceCheck();
+       cardIndex++;
+       return handValue;
+    }
+}

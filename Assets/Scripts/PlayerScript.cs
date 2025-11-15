@@ -56,4 +56,33 @@ public class PlayerScript : MonoBehaviour
        cardIndex++;
        return handValue;
     }
+
+    // Search for needed ace conversions, 1 to 11 or 11 to 1
+    public void AceCheck()
+    {
+        // for each ace in list check
+        foreach (CardScript ace in aceList)
+        {
+            //if (handValue + 10 < 22 && ace.GetValueOfCard() == 1)
+            ace.SetValue(11);
+            handValue += 10;
+        }
+        else if (handValue > 21 && ace.GetValueOfCard() == 11)
+        {
+            // if converting, adjust game value and hand value
+            ace.SetValue(1);
+            handValue -= 10;
+        }
     }
+    
+    // Add or subtract from credits, for bets
+    public void AdjustCredits(int amount)
+    {
+        credits += amount;
+    }
+    // Output players current money amount
+    public int GetCredits()
+    {
+        return credits;
+    }
+}

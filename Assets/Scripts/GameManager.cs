@@ -37,10 +37,10 @@ public class GameManager : MonoBehaviour
     public TMP_Text dealerScoreText;
     public TMP_Text betsText;
     public TMP_Text cashText;
-    public TMP_Text dealercashText;
     public TMP_Text mainText;
     public TMP_Text standBtnText;
     public TMP_Text roundText;
+    public TMP_Text dealercashText;
     
     // Add Probability of next card bust variable  
     
@@ -49,8 +49,10 @@ public class GameManager : MonoBehaviour
     // How much is bet
     int pot = 0;
     // Intialising Round 
-    int roundCounter = 1;
-    
+    public int roundCounter = 1;
+    // Card counter 
+     int playerCardCounter = 0;
+     int dealerCardCounter = 0;
     void Start()
     {
         // Add  on click listeners to the buttons and // Declutter UI upon game start  
@@ -61,13 +63,8 @@ public class GameManager : MonoBehaviour
         hitBtn.onClick.AddListener(() => HitClicked());
         standBtn.gameObject.SetActive(false);
         standBtn.onClick.AddListener(() => StandClicked());
-        
-        // To do implement round counter incrementation
-        // roundCounter = roundCounter + 1;
-        //roundText.text = " Round : " + roundCounter;
-        
         //Enable to hide one of the dealer's cards by overlaying image of back of card
-        // Reveal Card on round result
+        hideCard.gameObject.SetActive(true);
     }
         
     private void DealClicked()
@@ -79,12 +76,13 @@ public class GameManager : MonoBehaviour
         mainText.gameObject.SetActive(false);
         dealerScoreText.gameObject.SetActive(false);
         betBtn.gameObject.SetActive(true);
+        //Enable to hide one of the dealer's cards by overlaying image of back of card
+        hideCard.gameObject.SetActive(true);
         GameObject.Find("Deck").GetComponent<DeckScript>().Shuffle();
         playerScript.StartHand();
         dealerScript.StartHand();
         // Update the score displayed
         scoreText.text = "Hand : " + playerScript.handValue.ToString();
-        dealerScoreText.text = "Hand : " + dealerScript.handValue.ToString();
         // Adjust buttons visibility
         hitBtn.gameObject.SetActive(false);
         standBtn.gameObject.SetActive(false);
@@ -108,6 +106,7 @@ public class GameManager : MonoBehaviour
         if (playerScript.cardIndex <= 6)
         {
             playerScript.GetCard();
+            playerCardCounter++;
             scoreText.text = "Hand: " + playerScript.handValue.ToString();
             if (playerScript.handValue > 20) RoundOver();
         }
@@ -124,11 +123,8 @@ public class GameManager : MonoBehaviour
     {
         while (dealerScript.handValue < 16 && dealerScript.cardIndex < 6)
         {
-            dealerScript.GetCard();
             // Dealer score update HUD
             dealerScript.GetCard();
-            dealerScoreText.text = "Hand: " + dealerScript.handValue.ToString();
-            dealerScoreText.gameObject.SetActive(true);
             if (dealerScript.handValue > 20) RoundOver();
         }
     }
@@ -140,6 +136,11 @@ public class GameManager : MonoBehaviour
         bool dealerBust = dealerScript.handValue > 21;
         bool player21 = playerScript.handValue == 21;
         bool dealer21 = dealerScript.handValue == 21;
+        
+        // Natural Blackjack for player and dealer to do
+        // bool player21 = playerScript.handValue == 21 && playerScript.standclicks ;
+        // bool dealernatural21 = dealerScript.handValue == 21 && dealerScript.standclicks ;
+        
         // If stand has been clicked less than twice, no 21s or busts, quit function
         if (standClicks < 2 && !playerBust && !dealerBust && !player21 && !dealer21) return;
         bool roundOver = true;
@@ -193,11 +194,12 @@ public class GameManager : MonoBehaviour
             //hideCard.GetComponent<Renderer>().enabled = false;
             cashText.text = "£" + playerScript.GetPlayerMoney().ToString();
             standClicks = 0;
+            dealerScoreText.text = "Hand: " + dealerScript.handValue.ToString();
             // Reveal dealer's hidden card
-            //hideCard.gameObject.SetActive(false);
-            //roundCounter = roundCounter + 1;
-            //roundText.text = "Round : " + roundCounter.ToString();
-            
+            hideCard.gameObject.SetActive(false);
+            // To do implement round counter incrementation
+            roundCounter = roundCounter + 1;
+            roundText.text = "Round : " + roundCounter.ToString();
         }
     }
 

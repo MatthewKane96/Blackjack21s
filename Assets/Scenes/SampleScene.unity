@@ -1622,7 +1622,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cardSprites:
-  - {fileID: 21300000, guid: 146ebc86ccca44748a016d6e09a909fd, type: 3}
   - {fileID: 21300000, guid: 6fb39683c4fbefb41922e78051538379, type: 3}
   - {fileID: 21300000, guid: fcc998f72a73515418f63068619ce0e9, type: 3}
   - {fileID: 21300000, guid: 3ba251a01e2511040b5e4ecf1efa6c6d, type: 3}
@@ -3888,7 +3887,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1075580847
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3897,7 +3896,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1075580846}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -584.3}
+  m_LocalPosition: {x: 0, y: 0, z: -584}
   m_LocalScale: {x: 9.353074, y: 9.353071, z: 9.353071}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3905,7 +3904,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 61, y: 29}
   m_SizeDelta: {x: 20, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1075580848
@@ -3993,7 +3992,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -67.21018, y: 0, z: -68.03174, w: 0}
+  m_margin: {x: -40.471188, y: 0, z: -29.92028, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   _SortingLayer: 0
@@ -4496,7 +4495,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -218.31834, y: 94}
+  m_AnchoredPosition: {x: -218.31834, y: -53}
   m_SizeDelta: {x: 22.9284, y: 4.8299}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1144546822
@@ -5472,7 +5471,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -218.31834, y: 37}
+  m_AnchoredPosition: {x: -218.31834, y: -110.00003}
   m_SizeDelta: {x: 22.9284, y: 4.8299}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1342842444
@@ -7201,16 +7200,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dealBtn: {fileID: 685569727}
   betBtn: {fileID: 1063382968}
-  betMinimumBtn: {fileID: 0}
-  betMaximumBtn: {fileID: 0}
-  betClearBtn: {fileID: 0}
-  oneBtn: {fileID: 0}
-  fiveBtn: {fileID: 0}
-  tenBtn: {fileID: 0}
-  twentyBtn: {fileID: 0}
-  fiftyBtn: {fileID: 0}
-  hundredBtn: {fileID: 0}
-  thousandBtn: {fileID: 0}
+  betMinimumBtn: {fileID: 1967594455}
+  betMaximumBtn: {fileID: 1748044629}
+  betClearBtn: {fileID: 257800715}
+  oneBtn: {fileID: 1959021130}
+  fiveBtn: {fileID: 991104381}
+  tenBtn: {fileID: 1179912622}
+  twentyBtn: {fileID: 209824381}
+  fiftyBtn: {fileID: 2004690220}
+  hundredBtn: {fileID: 1353985678}
+  thousandBtn: {fileID: 1018635001}
   hitBtn: {fileID: 1243110984}
   standBtn: {fileID: 691265668}
   playerScript: {fileID: 1522552252}
@@ -7219,11 +7218,12 @@ MonoBehaviour:
   dealerScoreText: {fileID: 1158736824}
   betsText: {fileID: 1342842444}
   cashText: {fileID: 526861993}
-  dealercashText: {fileID: 0}
   mainText: {fileID: 1075580848}
   standBtnText: {fileID: 421503050}
-  roundText: {fileID: 0}
-  hideCard: {fileID: 0}
+  roundText: {fileID: 1144546822}
+  dealercashText: {fileID: 923146291}
+  hideCard: {fileID: 70611239}
+  roundCounter: 1
 --- !u!1 &1922239780
 GameObject:
   m_ObjectHideFlags: 0

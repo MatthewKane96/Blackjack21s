@@ -6,7 +6,7 @@ using UnityEngine;
 public class DeckScript : MonoBehaviour
 {
     public Sprite[] cardSprites;
-    int[] cardValues = new int[53];
+    int[] cardValues = new int[52];
     int currentIndex = 0;
     
     void Start()
@@ -16,20 +16,31 @@ public class DeckScript : MonoBehaviour
     
     void GetCardValues()
     {
-        int num = 0;
-        // Loop to assign values to the cards
+        // Loop through all 52 cards (assumes 13 cards per suit)
         for (int i = 0; i < cardSprites.Length; i++)
         {
-            num = i;
-            // count to the amount of cards, 52
-            num %= 13;
-            // If there is a remainder after x/13 then remainder
-            // is used as the value, unless over 10, then use 10
-            if (num > 10 || num ==0)
+            // Determine rank 0–12 (Ace = 0, 2 = 1, ..., King = 12)
+            int rank = i % 13;
+
+            int value;
+
+            if (rank == 0)
             {
-                num = 10;
+                // Ace → 1 (or 11 can be handled in hand calculation)
+                value = 1;
             }
-            cardValues[i] = num++;
+            else if (rank >= 10)
+            {
+                // Jack, Queen, King → 10
+                value = 10;
+            }
+            else
+            {
+                // 2–10 → rank + 1
+                value = rank + 1;
+            }
+
+            cardValues[i] = value;
         }
     }
 

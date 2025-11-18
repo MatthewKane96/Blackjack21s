@@ -13,9 +13,10 @@ public class PlayerScript : MonoBehaviour
     
     // Total Value of the player / dealer's hand
     public int handValue = 0;
+    public int dealerhandValue = 0;
     
     // Betting Currency (Chips / Money) 
-    private int credits = 1000;
+    private int money = 1000;
     
     // Array of card objects on the table
     public GameObject[] hand;
@@ -52,7 +53,7 @@ public class PlayerScript : MonoBehaviour
            aceList.Add(hand[cardIndex].GetComponent<CardScript>());
        }
         // Check if we should use an 11 instead of a 1
-       //AceCheck();
+       AceCheck();
        cardIndex++;
        return handValue;
     }
@@ -63,26 +64,40 @@ public class PlayerScript : MonoBehaviour
         // for each ace in list check
         foreach (CardScript ace in aceList)
         {
-            //if (handValue + 10 < 22 && ace.GetValueOfCard() == 1)
-            ace.SetValue(11);
-            handValue += 10;
-        }
-        else if (handValue > 21 && ace.GetValueOfCard() == 11)
-        {
-            // if converting, adjust game value and hand value
-            ace.SetValue(1);
-            handValue -= 10;
+            if (handValue + 10 < 22 && ace.GetValueOfCard() == 1)
+            {
+                ace.SetValue(11);
+                handValue += 10;
+            }
+            else if (handValue > 21 && ace.GetValueOfCard() == 11)
+            {
+                // if converting, adjust gameobject value and hand value
+                ace.SetValue(1);
+                handValue -= 10;
+            }
         }
     }
-    
+
     // Add or subtract from credits, for bets
-    public void AdjustCredits(int amount)
+    public void AdjustMoney(int amount)
     {
-        credits += amount;
+        money += amount;
     }
     // Output players current money amount
-    public int GetCredits()
+    public int GetMoney()
     {
-        return credits;
+        return money;
+    }
+    // Hides all cards, resets the needed variables
+    public void ResetHand()
+    {
+        for(int i = 0; i < hand.Length; i++)
+        {
+            hand[i].GetComponent<CardScript>().ResetCard();
+            hand[i].GetComponent<Renderer>().enabled = false;
+        }
+        cardIndex = 0;
+        handValue = 0;
+        aceList = new List<CardScript>();
     }
 }

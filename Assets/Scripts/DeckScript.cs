@@ -6,8 +6,8 @@ using UnityEngine;
 public class DeckScript : MonoBehaviour
 {
     public Sprite[] cardSprites;
-    int[] cardValues = new int[53];
-    int currentIndex = 0;
+    public int[] cardValues = new int[53];
+    public int currentIndex = 0;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -16,10 +16,11 @@ public class DeckScript : MonoBehaviour
     }
 
     // Update is called once per frame
+    
     void GetCardValues()
     {
         int num = 0;
-        // Loop to assing values to the cards
+        // Loop to assign values to the cards
         for (int i = 0; i < cardValues.Length; i++)
         {
             num = i;
@@ -39,7 +40,7 @@ public class DeckScript : MonoBehaviour
     public void Shuffle()
     {
         // Standard array data swapping technique
-        for (int i = cardValues.Length - 1; i > 0; --i)
+        for (int i = cardValues.Length -1; i > 0; --i)
         {
             int j = Mathf.FloorToInt(Random.Range(0.0f,1.0f) * (cardValues.Length - 1)) + 1;
             Sprite face = cardSprites[j];
@@ -50,7 +51,6 @@ public class DeckScript : MonoBehaviour
             cardValues[i] = cardValues[j];
             cardValues[j] = value;
         }
-
         currentIndex = 1;
     }
 

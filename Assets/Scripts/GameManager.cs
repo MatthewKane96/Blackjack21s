@@ -30,6 +30,7 @@ public class GameManager : MonoBehaviour
     public TMP_Text mainText;
     public TMP_Text standBtnText;
     public TMP_Text roundText;
+    int roundCounter = 0;
     // Add Probability of next card bust variable  
     
     //  Card hiding dealer's 1st card
@@ -43,11 +44,17 @@ public class GameManager : MonoBehaviour
     {
         // Add  on click listeners to the buttons
         dealBtn.onClick.AddListener(() => DealClicked());
+        hitBtn.gameObject.SetActive(false);
         hitBtn.onClick.AddListener(() => HitClicked());
+        standBtn.gameObject.SetActive(false);
         standBtn.onClick.AddListener(() => StandClicked());
+        betBtn.gameObject.SetActive(false);
         betBtn.onClick.AddListener(() => BetClicked());
     }
-
+    
+    // To do implement round counter incrementation
+    // roundCounter = roundCounter + 1;
+    //roundText.text = " Round : " + roundCounter;
         
     private void DealClicked()
     {
@@ -55,9 +62,9 @@ public class GameManager : MonoBehaviour
         playerScript.ResetHand();
         dealerScript.ResetHand();
         // Hide deal hand score at start of deal
-        dealerScoreText.gameObject.SetActive(false);
         mainText.gameObject.SetActive(false);
         dealerScoreText.gameObject.SetActive(false);
+        betBtn.gameObject.SetActive(true);
         GameObject.Find("Deck").GetComponent<DeckScript>().Shuffle();
         playerScript.StartHand();
         dealerScript.StartHand();
@@ -76,10 +83,10 @@ public class GameManager : MonoBehaviour
         // Set standard pot size adjust to buttons minimum 1 and max all in
         pot = 40;
         betsText.text = "Bets: £" + pot.ToString();
-        playerScript.AdjustMoney(-20);
-        dealerScript.AdjustMoney(-20);
-        cashText.text = "Credit : £" + playerScript.GetMoney().ToString();
-        //dealercashText.text = "Credit : £" + playerScript.GetMoney().ToString();
+        playerScript.AdjustMoneyPlayer(-20);
+        cashText.text = "Credit : £" + playerScript.GetPlayerMoney().ToString();
+        dealerScript.AdjustMoneyDealer(-20);
+        dealercashText.text = "Credit : £" + dealerScript.GetDealersMoney().ToString();
     }
 
     private void HitClicked()
@@ -126,7 +133,7 @@ public class GameManager : MonoBehaviour
         if (playerBust && dealerBust)
         {
             mainText.text = "All Bust: Bets returned";
-            playerScript.AdjustMoney(pot / 2);
+            playerScript.AdjustMoneyPlayer(pot / 2);
         }
         // if player busts, dealer didnt, or if dealer has more points, dealer wins
         else if (playerBust || (!dealerBust && dealerScript.handValue > playerScript.handValue))
@@ -137,13 +144,13 @@ public class GameManager : MonoBehaviour
         else if (dealerBust || playerScript.handValue > dealerScript.handValue)
         {
             mainText.text = "You win!";
-            playerScript.AdjustMoney(pot);
+            playerScript.AdjustMoneyPlayer(pot);
         }
         //Check for tie, return bets
         else if (playerScript.handValue == dealerScript.handValue)
         {
             mainText.text = "Push: Bets returned";
-            playerScript.AdjustMoney(pot / 2);
+            playerScript.AdjustMoneyPlayer(pot / 2);
         }
         else
         {
@@ -159,7 +166,7 @@ public class GameManager : MonoBehaviour
             mainText.gameObject.SetActive(true);
             dealerScoreText.gameObject.SetActive(true);
             hideCard.GetComponent<Renderer>().enabled = false;
-            cashText.text = "£" + playerScript.GetMoney().ToString();
+            cashText.text = "£" + playerScript.GetPlayerMoney().ToString();
             standClicks = 0;
         }
     }
@@ -168,8 +175,8 @@ public class GameManager : MonoBehaviour
     {
         Text newBet = betBtn.GetComponentInChildren(typeof(Text)) as Text;
         int intBet = int.Parse(newBet.text.ToString().Remove(0, 1));
-        playerScript.AdjustMoney(-intBet);
-        cashText.text = "£" + playerScript.GetMoney().ToString();
+        playerScript.AdjustMoneyPlayer(-intBet);
+        cashText.text = "£" + playerScript.GetPlayerMoney().ToString();
         pot += (intBet * 2);
         betsText.text = "Bets: £" + pot.ToString();
     }

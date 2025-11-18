@@ -68,8 +68,7 @@ public class PlayerScript : MonoBehaviour
             {
                 ace.SetValue(11);
                 handValue += 10;
-            }
-            else if (handValue > 21 && ace.GetValueOfCard() == 11)
+            } else if (handValue > 21 && ace.GetValueOfCard() == 11)
             {
                 // if converting, adjust gameobject value and hand value
                 ace.SetValue(1);
@@ -78,13 +77,23 @@ public class PlayerScript : MonoBehaviour
         }
     }
 
-    // Add or subtract from credits, for bets
-    public void AdjustMoney(int amount)
+    // Add or subtract from credits, for bets player
+    public void AdjustMoneyPlayer(int amount)
     {
         money += amount;
     }
     // Output players current money amount
-    public int GetMoney()
+    public int GetPlayerMoney()
+    {
+        return money;
+    }
+    // Add or subtract from credits, for bets dealer
+    public void AdjustMoneyDealer(int amount)
+    {
+        money += amount;
+    }
+    // Output dealers current money amount
+    public int GetDealersMoney()
     {
         return money;
     }

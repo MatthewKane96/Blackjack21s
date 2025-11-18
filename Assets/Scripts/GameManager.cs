@@ -11,6 +11,17 @@ public class GameManager : MonoBehaviour
     // Game buttons
     public Button dealBtn;
     public Button betBtn;
+    public Button betMinimumBtn;
+    public Button betMaximumBtn;
+    public Button betClearBtn;
+    public Button oneBtn;
+    public Button fiveBtn;
+    public Button tenBtn;
+    public Button twentyBtn;
+    public Button fiftyBtn;
+    public Button hundredBtn;
+    public Button thousandBtn;
+    
     public Button hitBtn;
     // Remember to keep naming conventions convention or cause problems with renaming
     [FormerlySerializedAs("stayBtn")] public Button standBtn;
@@ -30,31 +41,34 @@ public class GameManager : MonoBehaviour
     public TMP_Text mainText;
     public TMP_Text standBtnText;
     public TMP_Text roundText;
-    int roundCounter = 0;
+    
     // Add Probability of next card bust variable  
     
     //  Card hiding dealer's 1st card
     public GameObject hideCard;
-    
     // How much is bet
     int pot = 0;
+    // Intialising Round 
+    int roundCounter = 1;
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        // Add  on click listeners to the buttons
+        // Add  on click listeners to the buttons and // Declutter UI upon game start  
         dealBtn.onClick.AddListener(() => DealClicked());
+        betBtn.gameObject.SetActive(false);
+        betBtn.onClick.AddListener(() => BetClicked());
         hitBtn.gameObject.SetActive(false);
         hitBtn.onClick.AddListener(() => HitClicked());
         standBtn.gameObject.SetActive(false);
         standBtn.onClick.AddListener(() => StandClicked());
-        betBtn.gameObject.SetActive(false);
-        betBtn.onClick.AddListener(() => BetClicked());
+        
+        // To do implement round counter incrementation
+        // roundCounter = roundCounter + 1;
+        //roundText.text = " Round : " + roundCounter;
+        
+        //Enable to hide one of the dealer's cards by overlaying image of back of card
+        // Reveal Card on round result
     }
-    
-    // To do implement round counter incrementation
-    // roundCounter = roundCounter + 1;
-    //roundText.text = " Round : " + roundCounter;
         
     private void DealClicked()
     {
@@ -71,15 +85,14 @@ public class GameManager : MonoBehaviour
         // Update the score displayed
         scoreText.text = "Hand : " + playerScript.handValue.ToString();
         dealerScoreText.text = "Hand : " + dealerScript.handValue.ToString();
-        //Enable to hide one of the dealer's cards
-        hideCard.GetComponent<Renderer>(). enabled = true;
-        // Game flow and aesthetics adjust buttons visibility 
+        // Adjust buttons visibility
         hitBtn.gameObject.SetActive(false);
         standBtn.gameObject.SetActive(false);
         dealBtn.gameObject.SetActive(false);
         hitBtn.gameObject.SetActive(true);
         standBtn.gameObject.SetActive(true);
         standBtnText.text = "Stand";
+        roundText.text = "Round : " + roundCounter.ToString();
         // Set standard pot size adjust to buttons minimum 1 and max all in
         pot = 40;
         betsText.text = "Bets: £" + pot.ToString();
@@ -92,7 +105,7 @@ public class GameManager : MonoBehaviour
     private void HitClicked()
     {   
         // Checks that there is still room on the table
-        if (playerScript.GetCard() <= 6)
+        if (playerScript.cardIndex <= 6)
         {
             playerScript.GetCard();
             scoreText.text = "Hand: " + playerScript.handValue.ToString();
@@ -115,6 +128,7 @@ public class GameManager : MonoBehaviour
             // Dealer score update HUD
             dealerScript.GetCard();
             dealerScoreText.text = "Hand: " + dealerScript.handValue.ToString();
+            dealerScoreText.gameObject.SetActive(true);
             if (dealerScript.handValue > 20) RoundOver();
         }
     }
@@ -135,11 +149,22 @@ public class GameManager : MonoBehaviour
             mainText.text = "All Bust: Bets returned";
             playerScript.AdjustMoneyPlayer(pot / 2);
         }
-        // if player busts, dealer didnt, or if dealer has more points, dealer wins
+        // if dealer handValue < player handValue then dealer wins
         else if (playerBust || (!dealerBust && dealerScript.handValue > playerScript.handValue))
         {
             mainText.text = "Dealer wins!";
         }
+        // if player busts over 21, dealer didnt, or if dealer has lower handValue, dealer wins
+        //else if (playerBust || (!dealerBust && dealerScript.handValue > playerScript.handValue))
+       // {
+       //     mainText.text = "Bust Dealer wins!";
+       // }
+        // if dealer busts, player didnt, or player has lower handValue, player wins
+        //else if (dealerBust || playerScript.handValue > dealerScript.handValue)
+       // {
+          //  mainText.text = "Dealer Bust You win!";
+          //  playerScript.AdjustMoneyPlayer(pot);
+        
         // if dealer busts, player didnt, or player has more points, player wins
         else if (dealerBust || playerScript.handValue > dealerScript.handValue)
         {
@@ -149,7 +174,7 @@ public class GameManager : MonoBehaviour
         //Check for tie, return bets
         else if (playerScript.handValue == dealerScript.handValue)
         {
-            mainText.text = "Push: Bets returned";
+            mainText.text = "Draw: Bets returned";
             playerScript.AdjustMoneyPlayer(pot / 2);
         }
         else
@@ -165,9 +190,14 @@ public class GameManager : MonoBehaviour
             dealBtn.gameObject.SetActive(true);
             mainText.gameObject.SetActive(true);
             dealerScoreText.gameObject.SetActive(true);
-            hideCard.GetComponent<Renderer>().enabled = false;
+            //hideCard.GetComponent<Renderer>().enabled = false;
             cashText.text = "£" + playerScript.GetPlayerMoney().ToString();
             standClicks = 0;
+            // Reveal dealer's hidden card
+            //hideCard.gameObject.SetActive(false);
+            //roundCounter = roundCounter + 1;
+            //roundText.text = "Round : " + roundCounter.ToString();
+            
         }
     }
 
@@ -179,11 +209,5 @@ public class GameManager : MonoBehaviour
         cashText.text = "£" + playerScript.GetPlayerMoney().ToString();
         pot += (intBet * 2);
         betsText.text = "Bets: £" + pot.ToString();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }

@@ -40,7 +40,7 @@ public class BetManagerScript : MonoBehaviour
     private void betminiClicked()
     {
         int applied = ApplyBet(1);
-        currentBet = applied;
+        currentBet = 1;
         betsText.text =  "Bet : £: " +currentBet.ToString();
     }
     private void oneBtnClicked()
@@ -87,29 +87,35 @@ public class BetManagerScript : MonoBehaviour
     }
     private void betmaxClicked()
     {
-        int applied = ApplyBet(playerScript.GetPlayerMoney());
+        int applied = ApplyBet(int.MaxValue);
+        currentBet += applied;
+        Debug.Log("Applied" + applied.ToString());
         betsText.text =  "Bet : £: " +currentBet.ToString();
+        Debug.Log("Current bet " + currentBet.ToString());
     }
     
     private int ApplyBet(int requestedAmount)
     {
         int playerCredit = playerScript.GetPlayerMoney();
         int dealerCredit = dealerScript.GetPlayerMoney();
-        if (playerCredit <= 0)
-            return 0;
 
-        int playeractualBet = Mathf.Min(requestedAmount, playerCredit);
-        playerScript.AdjustMoneyPlayer(-playeractualBet);
-        totalbet += playeractualBet;
-        
-        if (dealerCredit <= 0)
-            return 0;
+        // Player contributes
+        int playerActualBet = Mathf.Min(requestedAmount, playerCredit);
+        if (playerActualBet > 0)
+        {
+            playerScript.AdjustMoneyPlayer(-playerActualBet);
+            totalbet += playerActualBet;
+        }
 
-        int dealeractualBet = Mathf.Min(requestedAmount, dealerCredit);
-        dealerScript.AdjustMoneyPlayer(-dealeractualBet); 
-        totalbet += dealeractualBet;
+        // Dealer contributes
+        int dealerActualBet = Mathf.Min(requestedAmount, dealerCredit);
+        if (dealerActualBet > 0)
+        {
+            dealerScript.AdjustMoneyPlayer(-dealerActualBet);
+            totalbet += dealerActualBet;
+        }
 
-        return playeractualBet;
+        return playerActualBet;
     }
     
     // Update is called once per frame

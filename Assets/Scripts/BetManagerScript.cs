@@ -23,6 +23,10 @@ public class BetManagerScript : MonoBehaviour
     public PlayerScript dealerScript;
     public int currentBet = 0;
     public int totalbet = 0;
+    
+    public event Action OnAnyBetButtonClicked;
+
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -36,6 +40,11 @@ public class BetManagerScript : MonoBehaviour
         hundredBtn.onClick.AddListener(() => hundredBtnClicked());
         thousandBtn.onClick.AddListener(() => thousandBtnClicked());
     }
+    
+    private void NotifyBetClicked()
+    {
+        OnAnyBetButtonClicked?.Invoke();
+    }
 
     private void betminiClicked()
     {
@@ -45,42 +54,49 @@ public class BetManagerScript : MonoBehaviour
     }
     private void oneBtnClicked()
     {
+        NotifyBetClicked();
         int applied = ApplyBet(1);
         currentBet += applied;
         betsText.text =  "Bet : £: " +currentBet.ToString();
     }
     private void fiveBtnClicked()
     {
+        NotifyBetClicked();
         int applied = ApplyBet(5);
         currentBet += applied;
         betsText.text =  "Bet : £: " +currentBet.ToString();
     }
     private void tenBtnClicked()
     {
+        NotifyBetClicked();
         int applied = ApplyBet(10);
         currentBet += applied;
         betsText.text =  "Bet : £: " +currentBet.ToString();
     }
     private void twentyBtnClicked()
     {
+        NotifyBetClicked();
         int applied = ApplyBet(20);
         currentBet += applied;
         betsText.text =  "Bet : £: " +currentBet.ToString();
     }
     private void fiftyBtnClicked()
     {
+        NotifyBetClicked();
         int applied = ApplyBet(50);
         currentBet += applied;
         betsText.text =  "Bet : £: " +currentBet.ToString();
     }
     private void hundredBtnClicked()
     {
+        NotifyBetClicked();
         int applied = ApplyBet(100);
         currentBet += applied;
         betsText.text =  "Bet : £: " +currentBet.ToString();
     }
     private void thousandBtnClicked()
     {
+        NotifyBetClicked();
         int applied = ApplyBet(1000);
         currentBet += applied;
         betsText.text =  "Bet : £: " +currentBet.ToString();

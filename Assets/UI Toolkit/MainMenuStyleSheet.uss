@@ -1,0 +1,23 @@
+:root {
+}
+
+.menuRegularButton {
+    font-size: 41px;
+    text-shadow: 2px 2px 0 rgb(0, 0, 0);
+    color: rgb(255, 255, 255);
+    width: auto;
+    -unity-text-align: upper-center;
+}
+
+.centerPanel {
+}
+
+.header {
+}
+
+.button {
+    align-self: center;
+}
+
+.button:hover {
+}

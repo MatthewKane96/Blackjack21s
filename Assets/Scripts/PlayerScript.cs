@@ -109,4 +109,9 @@ public class PlayerScript : MonoBehaviour
         handValue = 0;
         aceList = new List<CardScript>();
     }
+
+    public void ResetMoney()
+    {
+        money = 1000;
+    }
 }

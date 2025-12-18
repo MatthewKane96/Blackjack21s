@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UIElements;
-public class MainMenuEvents : MonoBehaviour
+public class MainMenuEventsScript : MonoBehaviour
 {
     private UIDocument _document;
 
@@ -16,7 +16,7 @@ public class MainMenuEvents : MonoBehaviour
     
     public TMP_Text tutorialStepOneText;
     
-    public GameManager gameManager;
+    public GameManagerScript gameManager;
 
     private void Awake()
     {

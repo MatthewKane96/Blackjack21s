@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class ButtonTapSound : MonoBehaviour
+public class ButtonClickSoundScript : MonoBehaviour
 {
     [SerializeField] AudioClip audioClip;
     [SerializeField][Range(0f, 1f)] float volume = 1f;

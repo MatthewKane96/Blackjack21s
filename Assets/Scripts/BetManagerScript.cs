@@ -9,9 +9,6 @@ using UnityEngine.UI;
 public class BetManagerScript : MonoBehaviour
 {
     public TMP_Text betsText;
-    public Button betMinimumBtn;
-    public Button betMaximumBtn;
-    
     public Button oneBtn;
     public Button fiveBtn;
     public Button tenBtn;
@@ -30,8 +27,6 @@ public class BetManagerScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        betMinimumBtn.onClick.AddListener(() => betminiClicked());
-        betMaximumBtn.onClick.AddListener(() => betmaxClicked());
         oneBtn.onClick.AddListener(() => oneBtnClicked());
         fiveBtn.onClick.AddListener(() => fiveBtnClicked());
         tenBtn.onClick.AddListener(() => tenBtnClicked());
@@ -45,13 +40,7 @@ public class BetManagerScript : MonoBehaviour
     {
         OnAnyBetButtonClicked?.Invoke();
     }
-
-    private void betminiClicked()
-    {
-        int applied = ApplyBet(1);
-        currentBet = 1;
-        betsText.text =  "Bet : £: " +currentBet.ToString();
-    }
+    
     private void oneBtnClicked()
     {
         NotifyBetClicked();
@@ -101,14 +90,6 @@ public class BetManagerScript : MonoBehaviour
         currentBet += applied;
         betsText.text =  "Bet : £: " +currentBet.ToString();
     }
-    private void betmaxClicked()
-    {
-        int applied = ApplyBet(int.MaxValue);
-        currentBet += applied;
-        Debug.Log("Applied" + applied.ToString());
-        betsText.text =  "Bet : £: " +currentBet.ToString();
-        Debug.Log("Current bet " + currentBet.ToString());
-    }
     
     private int ApplyBet(int requestedAmount)
     {
@@ -132,12 +113,6 @@ public class BetManagerScript : MonoBehaviour
         }
 
         return playerActualBet;
-    }
-    
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }
 

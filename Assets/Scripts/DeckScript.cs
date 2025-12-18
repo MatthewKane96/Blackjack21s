@@ -13,7 +13,11 @@ public class DeckScript : MonoBehaviour
     {
         GetCardValues();
     }
-    
+
+    public int[] getRemainingCards()
+    {
+        return cardValues;
+    }
     void GetCardValues()
     {
         // Loop through all 52 cards (assumes 13 cards per suit)

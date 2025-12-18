@@ -44,7 +44,7 @@ public class PlayerScript : MonoBehaviour
        int cardValue = deckScript.DealCard(hand[cardIndex].GetComponent<CardScript>());
        //Debug.Log("Card value is :" + cardValue);
        // Show card in game screen
-       hand[cardIndex].GetComponent<Renderer>().enabled = true; 
+       hand[cardIndex].GetComponent<Renderer>().enabled = true;
        //Add card value to running total of the hand
        handValue += cardValue;
        //If card value is 1, it is an ace

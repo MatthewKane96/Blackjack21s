@@ -42,12 +42,11 @@ public class PlayerScript : MonoBehaviour
     {
         // Get a card, use deal card to assign sprite and value to card on table
        int cardValue = deckScript.DealCard(hand[cardIndex].GetComponent<CardScript>());
-       //Debug.Log("Card value is :" + cardValue);
        // Show card in game screen
-       hand[cardIndex].GetComponent<Renderer>().enabled = true; 
+       hand[cardIndex].GetComponent<Renderer>().enabled = true;
        //Add card value to running total of the hand
        handValue += cardValue;
-       //If card value is 1, it is an ace
+       //If card value is 1, it is an ace 
        if (cardValue == 1)
        {
            aceList.Add(hand[cardIndex].GetComponent<CardScript>());
@@ -108,5 +107,11 @@ public class PlayerScript : MonoBehaviour
         cardIndex = 0;
         handValue = 0;
         aceList = new List<CardScript>();
+    }
+
+    // Reset money for both dealer and player to set amount on return to main menu or if reset button clicked
+    public void ResetMoney()
+    {
+        money = 1000;
     }
 }

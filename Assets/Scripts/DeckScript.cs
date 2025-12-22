@@ -13,7 +13,11 @@ public class DeckScript : MonoBehaviour
     {
         GetCardValues();
     }
-    
+
+    public int[] getRemainingCards()
+    {
+        return cardValues;
+    }
     void GetCardValues()
     {
         // Loop through all 52 cards (assumes 13 cards per suit)
@@ -46,7 +50,7 @@ public class DeckScript : MonoBehaviour
 
     public void Shuffle()
     {
-        // Standard array data swapping technique
+        // Standard array data swapping technique for card faces sprites 
         for (int i = cardSprites.Length -1; i > 0; --i)
         {
             int j = Mathf.FloorToInt(Random.Range(0.0f,1.0f) * cardSprites.Length - 1) + 1;

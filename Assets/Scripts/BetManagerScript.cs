@@ -9,9 +9,6 @@ using UnityEngine.UI;
 public class BetManagerScript : MonoBehaviour
 {
     public TMP_Text betsText;
-    public Button betMinimumBtn;
-    public Button betMaximumBtn;
-    
     public Button oneBtn;
     public Button fiveBtn;
     public Button tenBtn;
@@ -23,75 +20,21 @@ public class BetManagerScript : MonoBehaviour
     public PlayerScript dealerScript;
     public int currentBet = 0;
     public int totalbet = 0;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    
+    public event Action OnAnyBetButtonClicked;
+    
+    // Call back function for GameMangerScript to enable and disable tutorial text
+    private void NotifyBetClicked()
     {
-        betMinimumBtn.onClick.AddListener(() => betminiClicked());
-        betMaximumBtn.onClick.AddListener(() => betmaxClicked());
-        oneBtn.onClick.AddListener(() => oneBtnClicked());
-        fiveBtn.onClick.AddListener(() => fiveBtnClicked());
-        tenBtn.onClick.AddListener(() => tenBtnClicked());
-        twentyBtn.onClick.AddListener(() => twentyBtnClicked());
-        fiftyBtn.onClick.AddListener(() => fiftyBtnClicked());
-        hundredBtn.onClick.AddListener(() => hundredBtnClicked());
-        thousandBtn.onClick.AddListener(() => thousandBtnClicked());
+        OnAnyBetButtonClicked?.Invoke();
     }
 
-    private void betminiClicked()
+    public void chipButtonClicked(int  chipValue)
     {
-        int applied = ApplyBet(1);
-        currentBet = 1;
-        betsText.text =  "Bet : £: " +currentBet.ToString();
-    }
-    private void oneBtnClicked()
-    {
-        int applied = ApplyBet(1);
+        NotifyBetClicked();
+        int applied = ApplyBet(chipValue);
         currentBet += applied;
         betsText.text =  "Bet : £: " +currentBet.ToString();
-    }
-    private void fiveBtnClicked()
-    {
-        int applied = ApplyBet(5);
-        currentBet += applied;
-        betsText.text =  "Bet : £: " +currentBet.ToString();
-    }
-    private void tenBtnClicked()
-    {
-        int applied = ApplyBet(10);
-        currentBet += applied;
-        betsText.text =  "Bet : £: " +currentBet.ToString();
-    }
-    private void twentyBtnClicked()
-    {
-        int applied = ApplyBet(20);
-        currentBet += applied;
-        betsText.text =  "Bet : £: " +currentBet.ToString();
-    }
-    private void fiftyBtnClicked()
-    {
-        int applied = ApplyBet(50);
-        currentBet += applied;
-        betsText.text =  "Bet : £: " +currentBet.ToString();
-    }
-    private void hundredBtnClicked()
-    {
-        int applied = ApplyBet(100);
-        currentBet += applied;
-        betsText.text =  "Bet : £: " +currentBet.ToString();
-    }
-    private void thousandBtnClicked()
-    {
-        int applied = ApplyBet(1000);
-        currentBet += applied;
-        betsText.text =  "Bet : £: " +currentBet.ToString();
-    }
-    private void betmaxClicked()
-    {
-        int applied = ApplyBet(int.MaxValue);
-        currentBet += applied;
-        Debug.Log("Applied" + applied.ToString());
-        betsText.text =  "Bet : £: " +currentBet.ToString();
-        Debug.Log("Current bet " + currentBet.ToString());
     }
     
     private int ApplyBet(int requestedAmount)
@@ -116,12 +59,6 @@ public class BetManagerScript : MonoBehaviour
         }
 
         return playerActualBet;
-    }
-    
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }
 

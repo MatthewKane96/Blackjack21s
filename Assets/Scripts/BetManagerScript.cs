@@ -22,71 +22,17 @@ public class BetManagerScript : MonoBehaviour
     public int totalbet = 0;
     
     public event Action OnAnyBetButtonClicked;
-
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        oneBtn.onClick.AddListener(() => oneBtnClicked());
-        fiveBtn.onClick.AddListener(() => fiveBtnClicked());
-        tenBtn.onClick.AddListener(() => tenBtnClicked());
-        twentyBtn.onClick.AddListener(() => twentyBtnClicked());
-        fiftyBtn.onClick.AddListener(() => fiftyBtnClicked());
-        hundredBtn.onClick.AddListener(() => hundredBtnClicked());
-        thousandBtn.onClick.AddListener(() => thousandBtnClicked());
-    }
-    
+    // Call back function for GameMangerScript to enable and disable tutorial text
     private void NotifyBetClicked()
     {
         OnAnyBetButtonClicked?.Invoke();
     }
-    
-    private void oneBtnClicked()
+
+    public void chipButtonClicked(int  chipValue)
     {
         NotifyBetClicked();
-        int applied = ApplyBet(1);
-        currentBet += applied;
-        betsText.text =  "Bet : £: " +currentBet.ToString();
-    }
-    private void fiveBtnClicked()
-    {
-        NotifyBetClicked();
-        int applied = ApplyBet(5);
-        currentBet += applied;
-        betsText.text =  "Bet : £: " +currentBet.ToString();
-    }
-    private void tenBtnClicked()
-    {
-        NotifyBetClicked();
-        int applied = ApplyBet(10);
-        currentBet += applied;
-        betsText.text =  "Bet : £: " +currentBet.ToString();
-    }
-    private void twentyBtnClicked()
-    {
-        NotifyBetClicked();
-        int applied = ApplyBet(20);
-        currentBet += applied;
-        betsText.text =  "Bet : £: " +currentBet.ToString();
-    }
-    private void fiftyBtnClicked()
-    {
-        NotifyBetClicked();
-        int applied = ApplyBet(50);
-        currentBet += applied;
-        betsText.text =  "Bet : £: " +currentBet.ToString();
-    }
-    private void hundredBtnClicked()
-    {
-        NotifyBetClicked();
-        int applied = ApplyBet(100);
-        currentBet += applied;
-        betsText.text =  "Bet : £: " +currentBet.ToString();
-    }
-    private void thousandBtnClicked()
-    {
-        NotifyBetClicked();
-        int applied = ApplyBet(1000);
+        int applied = ApplyBet(chipValue);
         currentBet += applied;
         betsText.text =  "Bet : £: " +currentBet.ToString();
     }

@@ -38,51 +38,51 @@ public class ProbabiltyManagerScript : MonoBehaviour
     }
 
 
-    public float CalculateBustProbability(
-        int[] playerHand
-        
-    )
+    // MATHS CONTENT PRESENT HERE
+    public float CalculateBustProbability(int[] playerHand)
     {
         int handValue = GetBestHandValue(playerHand);
         int totalRemainingCards = 0;
         int bustCards = 0;
-        int[] values = new int[deckScript.getRemainingCards().Length];
+        int[] remainingDeckCardValues = new int[deckScript.getRemainingCards().Length];
 
         for (int i = 0; i < deckScript.getRemainingCards().Length; i++)
         {
-            values[i] = deckScript.getRemainingCards()[i];
+            remainingDeckCardValues[i] = deckScript.getRemainingCards()[i];
         }
-
-        foreach (var kvp in values)
+        // Iterate through each possible card value still left in the deck
+        foreach (var card in remainingDeckCardValues)
         {
-            int cardValue = kvp;
-            int count = kvp;
-
+            
+            int count = card;
+            // Skip card values that no longer exist in the deck
             if (count <= 0) continue;
-
+            // Track total number of cards remaining
             totalRemainingCards += count;
+            // Calculate new hand value if this card is drawn
+            int newTotal = handValue + card;
 
-            int newTotal = handValue + cardValue;
+            // Special handling for Ace (value = 1)
+            // Ace can count as 11 if it doesn't cause a bust
 
-            // Special handling for Ace
-            if (cardValue == 1)
+            if (card == 1)
             {
                 // Ace can be 1 or 11 — pick best
                 newTotal = handValue + 11;
                 if (newTotal > 21)
                     newTotal = handValue + 1;
             }
-
+            // If counting Ace as 11 busts, fall back to 1
             if (newTotal > 21)
                 bustCards += count;
         }
-
+        // Avoid division by zero if the deck is empty
         if (totalRemainingCards == 0)
             return 0f;
-
+        // Bust probability = bust-causing cards / total remaining cards
         return (float)bustCards / totalRemainingCards;
     }
-
 }
+
     
 

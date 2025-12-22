@@ -12,19 +12,25 @@ public class GameManagerScript : MonoBehaviour
     public Button betBtn;
     public Button dealBtn;
     public Button hitBtn;
+    
     // Remember to keep naming conventions convention or cause problems with renaming
     [FormerlySerializedAs("stayBtn")] public Button standBtn;
     [FormerlySerializedAs("roundRessultBtn")] public Button roundResultBtn;
     public Button resetGameBtn;
     [FormerlySerializedAs("ExitGameBtn")] public Button exitGameBtn;
-    //Access the Player and Dealers script
+    
+    // Access the Player and Dealers script
     public PlayerScript playerScript;
     public PlayerScript dealerScript;
     public BetManagerScript betManagerScript;
+    
+    //  Probability of next card bust variable  
     public ProbabiltyManagerScript probabiltyManagerScript;
-    //Access Main Menu script
+    
+    // Access Main Menu script
     public MainMenuEventsScript mainMenuEventsScript;
-    //  Text to access and update - HUD
+    
+    // Text to access and update - HUD
     public TMP_Text scoreText;
     public TMP_Text dealerScoreText;
     [FormerlySerializedAs("betsText")] public TMP_Text potTotalText;
@@ -39,20 +45,22 @@ public class GameManagerScript : MonoBehaviour
     public TMP_Text tutorialStepThreeText;
     public TMP_Text tutorialStepFourText;
     public TMP_Text tutorialStepFiveText;
-    
-    // Add Probability of next card bust variable  
-    
-    
-    
+   
     //  Card hiding dealer's 1st card
     public GameObject hideCard;
+    
     // How much is bet
     int pot = 0;
+    
     // Intialising Round 
     public int roundCounter = 1;
-
-     
+    
+     // If is tutorial shows steps overlay
      bool isTutorial = false;
+     public void SetIsTutorial(bool isTutorialMode)
+     {
+         isTutorial = isTutorialMode;
+     }
     void Start()
     {
         if (isTutorial)
@@ -70,18 +78,56 @@ public class GameManagerScript : MonoBehaviour
         exitGameBtn.onClick.AddListener((() => ResetGame(true)));
         resetGameBtn.onClick.AddListener((() => ResetGame(false)));
         roundResultBtn.onClick.AddListener(() => NewRound());
+        
         //Enable to hide one of the dealer's cards by overlaying image of back of card
         hideCard.gameObject.SetActive(true);
     }
-
-    public void SetIsTutorial(bool isTutorialMode)
+    // Start of Bet Functionality 
+    private void BetClicked()
     {
-        isTutorial = isTutorialMode;
-    }
+        dealBtn.gameObject.SetActive(true);
+        if (isTutorial)
+        {
+            tutorialStepTwoText.gameObject.SetActive(false);
+            tutorialStepThreeText.gameObject.SetActive(true);
+        }
+
+        // Button visibility 
+        betBtn.gameObject.SetActive(false);
+        dealBtn.gameObject.SetActive(true);
         
+        // Adjust pot
+        pot = betManagerScript.totalbet;
+        potTotalText.text = "Pot Total : £" + pot;
+        cashText.text = "Credit : £" + playerScript.GetPlayerMoney().ToString();
+        dealercashText.text = "Credit : £" + dealerScript.GetDealersMoney().ToString();
+    }
+    
+    private void OnEnable()
+    {
+        betManagerScript.OnAnyBetButtonClicked += OnBetPlaced;
+    }
+
+    private void OnDisable()
+    {
+        betManagerScript.OnAnyBetButtonClicked -= OnBetPlaced;
+    }
+    
+    private void OnBetPlaced()
+    {
+        if (isTutorial)
+        {
+            tutorialStepOneText.gameObject.SetActive(false);
+            tutorialStepTwoText.gameObject.SetActive(true);
+        }
+        betBtn.gameObject.SetActive(true);
+    }
+    // End of Bet Functionality 
+    
+    
+    // Start of Deal Clicked Functionality
     private void DealClicked()
     {
-        
         // Reset round, hide text, prep for new hand
         playerScript.ResetHand();
         dealerScript.ResetHand();
@@ -115,7 +161,9 @@ public class GameManagerScript : MonoBehaviour
             recalculateBustProbability();
         }
     }
+    // End Deal Clicked Functionality
 
+    // Start of Hit Clicked Functionality
     private void HitClicked()
     {
         
@@ -124,7 +172,7 @@ public class GameManagerScript : MonoBehaviour
         {
             playerScript.GetCard();
             scoreText.text = "Hand: " + playerScript.handValue.ToString();
-            if (playerScript.handValue > 20) RoundOver();
+            if (playerScript.handValue > 21) RoundOver();
             standBtn.gameObject.SetActive(false);
         }
         // if player's card are 17 or above show standBtn
@@ -139,16 +187,6 @@ public class GameManagerScript : MonoBehaviour
         }
     }
     
-    private void StandClicked()
-    {   
-        if (isTutorial)
-        {
-            tutorialStepFourText.gameObject.SetActive(false);
-            
-        }
-        standBtn.gameObject.SetActive(false);
-        HitDealer();
-    }
     private void HitDealer()
     {
         while (dealerScript.handValue < 17 ||  dealerScript.handValue < playerScript.handValue)
@@ -160,7 +198,22 @@ public class GameManagerScript : MonoBehaviour
         standBtn.gameObject.SetActive(false);
         RoundOver();
     }
-
+    // End Hit Clicked Functionality
+    
+    // Start of Stand Click Functionality
+    private void StandClicked()
+    {   
+        if (isTutorial)
+        {
+            tutorialStepFourText.gameObject.SetActive(false);
+            
+        }
+        standBtn.gameObject.SetActive(false);
+        HitDealer();
+    }
+    // End of Stand Click Functionality
+    
+    // Round Over Check Functionality
     private void RoundOver()
     {
         standBtn.gameObject.SetActive(false);
@@ -177,7 +230,7 @@ public class GameManagerScript : MonoBehaviour
         bool dealer21 = dealerScript.handValue == 21;
         
         // If stand has been clicked less than twice, no 21s or busts, quit function
-        //if (!playerBust && !dealerBust && !player21 && !dealer21) return;
+        // If (!playerBust && !dealerBust && !player21 && !dealer21) return;
         bool roundOver = true;
         
 
@@ -188,19 +241,34 @@ public class GameManagerScript : MonoBehaviour
             roundResultBtn.GetComponentInChildren<TMP_Text>().text = "All Bust: Bets returned";
             playerScript.AdjustMoneyPlayer(pot / 2);
             dealerScript.AdjustMoneyDealer(pot / 2);
+            
         }
         // if dealer handValue < player handValue then dealer wins
-        else if (playerBust || (!dealerBust && dealerScript.handValue > playerScript.handValue))
+        else if (playerBust)
+        {
+            roundResultBtn.GetComponentInChildren<TMP_Text>().text = "Bust Dealer wins!";
+            dealerScript.AdjustMoneyDealer(pot);
+            
+        }
+        else if (!dealerBust && dealerScript.handValue > playerScript.handValue)
         {
             roundResultBtn.GetComponentInChildren<TMP_Text>().text = "Dealer wins!";
             dealerScript.AdjustMoneyDealer(pot);
+            
         }
         
-        // if dealer busts, player didnt, or player has more points, player wins
-        else if (dealerBust || playerScript.handValue > dealerScript.handValue)
+        // if dealer busts, player didn't, or player has more points, player wins
+        else if (dealerBust)
+        {
+            roundResultBtn.GetComponentInChildren<TMP_Text>().text = "Dealer Bust You win!";
+            playerScript.AdjustMoneyPlayer(pot);
+            
+        }
+        else if (playerScript.handValue > dealerScript.handValue)
         {
             roundResultBtn.GetComponentInChildren<TMP_Text>().text = "You win!";
             playerScript.AdjustMoneyPlayer(pot);
+            
         }
         //Check for tie, return bets
         else if (playerScript.handValue == dealerScript.handValue)
@@ -239,7 +307,9 @@ public class GameManagerScript : MonoBehaviour
             gameOverCheck();
         }
     }
-
+    // End of Round Over Check Functionality
+    
+    // Resets Round and Game States Logic
     private void NewRound()
     {
         roundResultBtn.gameObject.SetActive(false);
@@ -250,6 +320,7 @@ public class GameManagerScript : MonoBehaviour
         }
     }
 
+    // Game over parameters 
     private void gameOverCheck()
     {
         if (playerScript.GetPlayerMoney() == 0 || dealerScript.GetDealersMoney() == 0)
@@ -303,59 +374,22 @@ public class GameManagerScript : MonoBehaviour
         betManagerScript.totalbet = 0;
         betManagerScript.currentBet = 0;
     }
-
-    private void BetClicked()
-    {
-        dealBtn.gameObject.SetActive(true);
-        if (isTutorial)
-        {
-            tutorialStepTwoText.gameObject.SetActive(false);
-            tutorialStepThreeText.gameObject.SetActive(true);
-        }
-
-    // Button visibility 
-        betBtn.gameObject.SetActive(false);
-        dealBtn.gameObject.SetActive(true);
-        
-        // Adjust pot
-        
-        pot = betManagerScript.totalbet;
-        potTotalText.text = "Pot Total : £" + pot;
-        cashText.text = "Credit : £" + playerScript.GetPlayerMoney().ToString();
-        dealercashText.text = "Credit : £" + dealerScript.GetDealersMoney().ToString();
-    }
+    // End of Resets Round and Game States Logic
     
-    private void OnEnable()
-    {
-        betManagerScript.OnAnyBetButtonClicked += OnBetPlaced;
-    }
 
-    private void OnDisable()
-    {
-        betManagerScript.OnAnyBetButtonClicked -= OnBetPlaced;
-    }
-
-    private void OnBetPlaced()
-    {
-        if (isTutorial)
-        {
-            tutorialStepOneText.gameObject.SetActive(false);
-            tutorialStepTwoText.gameObject.SetActive(true);
-        }
-        betBtn.gameObject.SetActive(true);
-    }
-
-    //MATHS CONTENT PRESENT HERE
+    // MATHS CONTENT PRESENT HERE 
     private void recalculateBustProbability()
     {
-        int[] values = new int[playerScript.hand.Length];
+        // Get player cards 
+        int[] playerCardValues = new int[playerScript.hand.Length];
 
         for (int i = 0; i < playerScript.hand.Length; i++)
         {
-            values[i] = playerScript.hand[i].GetComponent<CardScript>().GetValueOfCard();
+            playerCardValues[i] = playerScript.hand[i].GetComponent<CardScript>().GetValueOfCard();
         }
-
-        var result = (Mathf.Round(probabiltyManagerScript.CalculateBustProbability(values) * 100)) / 100.0;
+        // Using Mathf.Round divide the value by the total and * it by 100 to get percentage 
+        var result = (Mathf.Round(probabiltyManagerScript.CalculateBustProbability(playerCardValues) * 100)) / 100.0;
+        // Using to string formatting to output as a percentage
         bustProbability.text = "Bust Probability : " + result.ToString("P0");
         bustProbability.gameObject.SetActive(true);
     }

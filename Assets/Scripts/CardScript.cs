@@ -1,6 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq.Expressions;
 using UnityEngine;
 
 public class CardScript : MonoBehaviour
@@ -16,11 +13,6 @@ public class CardScript : MonoBehaviour
     public void SetValue(int newValue)
     {
         value = newValue;
-    }
-    
-    public string GetSpriteName()
-    {
-        return GetComponent<SpriteRenderer>().sprite.name;
     }
     
     public void SetSprite(Sprite newSprite)

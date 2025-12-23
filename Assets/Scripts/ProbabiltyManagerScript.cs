@@ -1,7 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
-using System.Globalization;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class ProbabiltyManagerScript : MonoBehaviour
@@ -44,11 +40,11 @@ public class ProbabiltyManagerScript : MonoBehaviour
         int handValue = GetBestHandValue(playerHand);
         int totalRemainingCards = 0;
         int bustCards = 0;
-        int[] remainingDeckCardValues = new int[deckScript.getRemainingCards().Length];
+        int[] remainingDeckCardValues = new int[deckScript.GetRemainingCards().Length];
 
-        for (int i = 0; i < deckScript.getRemainingCards().Length; i++)
+        for (int i = 0; i < deckScript.GetRemainingCards().Length; i++)
         {
-            remainingDeckCardValues[i] = deckScript.getRemainingCards()[i];
+            remainingDeckCardValues[i] = deckScript.GetRemainingCards()[i];
         }
         // Iterate through each possible card value still left in the deck
         foreach (var card in remainingDeckCardValues)

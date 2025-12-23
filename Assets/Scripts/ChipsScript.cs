@@ -10,7 +10,7 @@ public class ChipButtonScript : MonoBehaviour
     {
         GetComponent<Button>().onClick.AddListener(() =>
             
-            betManager.chipButtonClicked(chipValue)
+            betManager.ChipButtonClicked(chipValue)
         );
     }
 }

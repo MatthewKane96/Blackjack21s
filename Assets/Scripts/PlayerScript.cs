@@ -1,5 +1,3 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -13,28 +11,21 @@ public class PlayerScript : MonoBehaviour
     
     // Total Value of the player / dealer's hand
     public int handValue = 0;
-    public int dealerhandValue = 0;
-    
+
     // Betting Currency (Chips / Money) 
-    private int money = 1000;
+    private int _money = 1000;
     
     // Array of card objects on the table
     public GameObject[] hand;
     //Index of next card to be turned over
     public int cardIndex = 0;
     // Tracking aces for 1 to 11 conversions
-    List<CardScript> aceList = new List<CardScript>();
+    private List<CardScript> _aceList = new List<CardScript>();
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void StartHand()
     {
         GetCard();
         GetCard();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
     
     // Add a hand to the player / dealer's hand
@@ -49,7 +40,7 @@ public class PlayerScript : MonoBehaviour
        //If card value is 1, it is an ace 
        if (cardValue == 1)
        {
-           aceList.Add(hand[cardIndex].GetComponent<CardScript>());
+           _aceList.Add(hand[cardIndex].GetComponent<CardScript>());
        }
         // Check if we should use an 11 instead of a 1
        AceCheck();
@@ -61,7 +52,7 @@ public class PlayerScript : MonoBehaviour
     public void AceCheck()
     {
         // for each ace in list check
-        foreach (CardScript ace in aceList)
+        foreach (CardScript ace in _aceList)
         {
             if (handValue + 10 < 22 && ace.GetValueOfCard() == 1)
             {
@@ -77,25 +68,16 @@ public class PlayerScript : MonoBehaviour
     }
 
     // Add or subtract from credits, for bets player
-    public void AdjustMoneyPlayer(int amount)
+    public void AdjustMoney(int amount)
     {
-        money += amount;
+        _money += amount;
     }
     // Output players current money amount
-    public int GetPlayerMoney()
+    public int GetMoney()
     {
-        return money;
+        return _money;
     }
-    // Add or subtract from credits, for bets dealer
-    public void AdjustMoneyDealer(int amount)
-    {
-        money += amount;
-    }
-    // Output dealers current money amount
-    public int GetDealersMoney()
-    {
-        return money;
-    }
+    
     // Hides all cards, resets the needed variables
     public void ResetHand()
     {
@@ -106,12 +88,12 @@ public class PlayerScript : MonoBehaviour
         }
         cardIndex = 0;
         handValue = 0;
-        aceList = new List<CardScript>();
+        _aceList = new List<CardScript>();
     }
 
     // Reset money for both dealer and player to set amount on return to main menu or if reset button clicked
     public void ResetMoney()
     {
-        money = 1000;
+        _money = 1000;
     }
 }

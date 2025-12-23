@@ -1,10 +1,6 @@
 using TMPro;
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
-using UnityEngine.SocialPlatforms.Impl;
 using UnityEngine.UI;
 public class GameManagerScript : MonoBehaviour
 {
@@ -50,23 +46,23 @@ public class GameManagerScript : MonoBehaviour
     public GameObject hideCard;
     
     // How much is bet
-    int pot = 0;
+    int _pot;
     
     // Intialising Round 
     public int roundCounter = 1;
     
      // If is tutorial shows steps overlay
-     bool isTutorial = false;
+     private bool _isTutorial;
      public void SetIsTutorial(bool isTutorialMode)
      {
-         isTutorial = isTutorialMode;
+         _isTutorial = isTutorialMode;
      }
     void Start()
     {
-        if (isTutorial)
+        if (_isTutorial)
         {
             tutorialStepOneText.gameObject.SetActive(true);
-        }
+        } 
             
         // Add  on click listeners to the buttons and // Declutter UI upon game start  
         betBtn.onClick.AddListener(() => BetClicked());
@@ -86,7 +82,7 @@ public class GameManagerScript : MonoBehaviour
     private void BetClicked()
     {
         dealBtn.gameObject.SetActive(true);
-        if (isTutorial)
+        if (_isTutorial)
         {
             tutorialStepTwoText.gameObject.SetActive(false);
             tutorialStepThreeText.gameObject.SetActive(true);
@@ -97,10 +93,10 @@ public class GameManagerScript : MonoBehaviour
         dealBtn.gameObject.SetActive(true);
         
         // Adjust pot
-        pot = betManagerScript.totalbet;
-        potTotalText.text = "Pot Total : £" + pot;
-        cashText.text = "Credit : £" + playerScript.GetPlayerMoney().ToString();
-        dealercashText.text = "Credit : £" + dealerScript.GetDealersMoney().ToString();
+        _pot = betManagerScript.totalbet;
+        potTotalText.text = "Pot Total : £" + _pot;
+        cashText.text = "Credit : £" + playerScript.GetMoney().ToString();
+        dealercashText.text = "Credit : £" + dealerScript.GetMoney().ToString();
     }
     
     private void OnEnable()
@@ -115,7 +111,7 @@ public class GameManagerScript : MonoBehaviour
     
     private void OnBetPlaced()
     {
-        if (isTutorial)
+        if (_isTutorial)
         {
             tutorialStepOneText.gameObject.SetActive(false);
             tutorialStepTwoText.gameObject.SetActive(true);
@@ -153,12 +149,12 @@ public class GameManagerScript : MonoBehaviour
         {
             standBtn.gameObject.SetActive(true);
         }
-        if (isTutorial)
+        if (_isTutorial)
         {
             bustProbability.gameObject.SetActive(true);
             tutorialStepThreeText.gameObject.SetActive(false);
             tutorialStepFourText.gameObject.SetActive(true);
-            recalculateBustProbability();
+            RecalculateBustProbability();
         }
     }
     // End Deal Clicked Functionality
@@ -180,10 +176,10 @@ public class GameManagerScript : MonoBehaviour
         {
             standBtn.gameObject.SetActive(true);
         }
-        if (isTutorial)
+        if (_isTutorial)
         {
             tutorialStepFourText.gameObject.SetActive(false);
-            recalculateBustProbability();
+            RecalculateBustProbability();
         }
     }
     
@@ -193,7 +189,6 @@ public class GameManagerScript : MonoBehaviour
         {
             // Dealer score update HUD
             dealerScript.GetCard();
-            if (dealerScript.handValue > 20) RoundOver();
         }
         standBtn.gameObject.SetActive(false);
         RoundOver();
@@ -203,7 +198,7 @@ public class GameManagerScript : MonoBehaviour
     // Start of Stand Click Functionality
     private void StandClicked()
     {   
-        if (isTutorial)
+        if (_isTutorial)
         {
             tutorialStepFourText.gameObject.SetActive(false);
             
@@ -218,7 +213,7 @@ public class GameManagerScript : MonoBehaviour
     {
         standBtn.gameObject.SetActive(false);
         bustProbability.gameObject.SetActive(false);
-        if (isTutorial)
+        if (_isTutorial)
         {
             tutorialStepFiveText.gameObject.SetActive(true);
         }
@@ -226,8 +221,6 @@ public class GameManagerScript : MonoBehaviour
         // Booleans (true/false) for bust and blackjack/21
         bool playerBust = playerScript.handValue > 21;
         bool dealerBust = dealerScript.handValue > 21;
-        bool player21 = playerScript.handValue == 21;
-        bool dealer21 = dealerScript.handValue == 21;
         
         // If stand has been clicked less than twice, no 21s or busts, quit function
         // If (!playerBust && !dealerBust && !player21 && !dealer21) return;
@@ -239,21 +232,21 @@ public class GameManagerScript : MonoBehaviour
         if (playerBust && dealerBust)
         {
             roundResultBtn.GetComponentInChildren<TMP_Text>().text = "All Bust: Bets returned";
-            playerScript.AdjustMoneyPlayer(pot / 2);
-            dealerScript.AdjustMoneyDealer(pot / 2);
+            playerScript.AdjustMoney(_pot / 2);
+            dealerScript.AdjustMoney(_pot / 2);
             
         }
         // if dealer handValue < player handValue then dealer wins
         else if (playerBust)
         {
             roundResultBtn.GetComponentInChildren<TMP_Text>().text = "Bust Dealer wins!";
-            dealerScript.AdjustMoneyDealer(pot);
+            dealerScript.AdjustMoney(_pot);
             
         }
         else if (!dealerBust && dealerScript.handValue > playerScript.handValue)
         {
             roundResultBtn.GetComponentInChildren<TMP_Text>().text = "Dealer wins!";
-            dealerScript.AdjustMoneyDealer(pot);
+            dealerScript.AdjustMoney(_pot);
             
         }
         
@@ -261,21 +254,21 @@ public class GameManagerScript : MonoBehaviour
         else if (dealerBust)
         {
             roundResultBtn.GetComponentInChildren<TMP_Text>().text = "Dealer Bust You win!";
-            playerScript.AdjustMoneyPlayer(pot);
+            playerScript.AdjustMoney(_pot);
             
         }
         else if (playerScript.handValue > dealerScript.handValue)
         {
             roundResultBtn.GetComponentInChildren<TMP_Text>().text = "You win!";
-            playerScript.AdjustMoneyPlayer(pot);
+            playerScript.AdjustMoney(_pot);
             
         }
         //Check for tie, return bets
         else if (playerScript.handValue == dealerScript.handValue)
         {
             roundResultBtn.GetComponentInChildren<TMP_Text>().text = "Draw: Bets returned";
-            playerScript.AdjustMoneyPlayer(pot / 2);
-            dealerScript.AdjustMoneyDealer(pot / 2);
+            playerScript.AdjustMoney(_pot / 2);
+            dealerScript.AdjustMoney(_pot / 2);
         }
         else
         {
@@ -290,21 +283,21 @@ public class GameManagerScript : MonoBehaviour
             roundResultBtn.gameObject.SetActive(true);
             dealerScoreText.gameObject.SetActive(true);
             //hideCard.GetComponent<Renderer>().enabled = false;
-            cashText.text = "£" + playerScript.GetPlayerMoney().ToString();
+            cashText.text = "£" + playerScript.GetMoney().ToString();
             dealerScoreText.text = "Hand: " + dealerScript.handValue.ToString();
             // Reveal dealer's hidden card
             hideCard.gameObject.SetActive(false);
             // To do implement round counter incrementation
-            roundCounter = roundCounter + 1;
+            roundCounter += 1;
             roundText.text = "Round : " + roundCounter.ToString();
             betManagerScript.totalbet = 0;
             betManagerScript.currentBet = 0;
             potTotalText.text = "Pot Total : £";
             betsText.text = "Bet : £";
-            pot = 0;
-            cashText.text = "Credit : £" + playerScript.GetPlayerMoney().ToString();
-            dealercashText.text = "Credit : £" + dealerScript.GetDealersMoney().ToString();
-            gameOverCheck();
+            _pot = 0;
+            cashText.text = "Credit : £" + playerScript.GetMoney().ToString();
+            dealercashText.text = "Credit : £" + dealerScript.GetMoney().ToString();
+            GameOverCheck();
         }
     }
     // End of Round Over Check Functionality
@@ -313,7 +306,7 @@ public class GameManagerScript : MonoBehaviour
     private void NewRound()
     {
         roundResultBtn.gameObject.SetActive(false);
-        if (isTutorial)
+        if (_isTutorial)
         {
             tutorialStepFiveText.gameObject.SetActive(false);
             tutorialStepOneText.gameObject.SetActive(true);
@@ -321,11 +314,11 @@ public class GameManagerScript : MonoBehaviour
     }
 
     // Game over parameters 
-    private void gameOverCheck()
+    private void GameOverCheck()
     {
-        if (playerScript.GetPlayerMoney() == 0 || dealerScript.GetDealersMoney() == 0)
+        if (playerScript.GetMoney() == 0 || dealerScript.GetMoney() == 0)
         {
-            if (dealerScript.GetDealersMoney() == 0)
+            if (dealerScript.GetMoney() == 0)
             {
                 roundResultBtn.GetComponentInChildren<TMP_Text>().text = "Game Over: You Win!";
             }
@@ -334,28 +327,29 @@ public class GameManagerScript : MonoBehaviour
                 roundResultBtn.GetComponentInChildren<TMP_Text>().text = "Game Over: You Lose!";
             }
             roundResultBtn.gameObject.SetActive(true);
+            roundResultBtn.onClick.RemoveAllListeners();
             roundResultBtn.onClick.AddListener((() => ResetGame(false)));
         }
     }
 
     private void ResetGame(bool shouldNavigateToMainMenu)
-    {
-        if (shouldNavigateToMainMenu)
+    {   
+        if (_isTutorial)
         {
-        // Hide all tutorial text
-        tutorialStepOneText.gameObject.SetActive(false);
-        tutorialStepTwoText.gameObject.SetActive(false);
-        tutorialStepThreeText.gameObject.SetActive(false);
-        tutorialStepFourText.gameObject.SetActive(false);
-        tutorialStepFiveText.gameObject.SetActive(false);
+            tutorialStepOneText.gameObject.SetActive(true);
+            tutorialStepTwoText.gameObject.SetActive(false);
+            tutorialStepThreeText.gameObject.SetActive(false);
+            tutorialStepFourText.gameObject.SetActive(false);
+            tutorialStepFiveText.gameObject.SetActive(false);
         }
         // Reset player's and dealer's money
         playerScript.ResetHand();
         playerScript.ResetMoney();
         dealerScript.ResetHand();
         dealerScript.ResetMoney();
-        cashText.text = "Credit : £" + playerScript.GetPlayerMoney();
-        dealercashText.text = "Credit : £" + dealerScript.GetPlayerMoney();
+       
+        cashText.text = "Credit : £" + playerScript.GetMoney();
+        dealercashText.text = "Credit : £" + dealerScript.GetMoney();
         // Reset round counter
         roundCounter = 1;
         roundText.text = "Round : " + roundCounter.ToString();
@@ -365,11 +359,16 @@ public class GameManagerScript : MonoBehaviour
         dealerScoreText.text = "Hand : " ;
         if (shouldNavigateToMainMenu)
         {
+            tutorialStepOneText.gameObject.SetActive(false);
             mainMenuEventsScript.ShowMainMenu();
         }
         potTotalText.text = "Pot Total : £";
         betsText.text = "Bet : £";
         dealBtn.gameObject.SetActive(false);
+        standBtn.gameObject.SetActive(false);
+        hitBtn.gameObject.SetActive(false);
+        roundResultBtn.onClick.RemoveAllListeners();
+        roundResultBtn.onClick.AddListener(NewRound);
         roundResultBtn.gameObject.SetActive(false);
         betManagerScript.totalbet = 0;
         betManagerScript.currentBet = 0;
@@ -378,7 +377,7 @@ public class GameManagerScript : MonoBehaviour
     
 
     // MATHS CONTENT PRESENT HERE 
-    private void recalculateBustProbability()
+    private void RecalculateBustProbability()
     {
         // Get player cards 
         int[] playerCardValues = new int[playerScript.hand.Length];

@@ -1,25 +1,14 @@
 using TMPro;
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
-using UnityEngine.SocialPlatforms.Impl;
-using UnityEngine.UI;
+
 public class BetManagerScript : MonoBehaviour
 {
     public TMP_Text betsText;
-    public Button oneBtn;
-    public Button fiveBtn;
-    public Button tenBtn;
-    public Button twentyBtn;
-    public Button fiftyBtn;
-    public Button hundredBtn;
-    public Button thousandBtn;
     public PlayerScript playerScript;
     public PlayerScript dealerScript;
-    public int currentBet = 0;
-    public int totalbet = 0;
+    public int currentBet;
+    public int totalbet;
     
     public event Action OnAnyBetButtonClicked;
     
@@ -29,7 +18,7 @@ public class BetManagerScript : MonoBehaviour
         OnAnyBetButtonClicked?.Invoke();
     }
 
-    public void chipButtonClicked(int  chipValue)
+    public void ChipButtonClicked(int  chipValue)
     {
         NotifyBetClicked();
         int applied = ApplyBet(chipValue);
@@ -39,14 +28,14 @@ public class BetManagerScript : MonoBehaviour
     
     private int ApplyBet(int requestedAmount)
     {
-        int playerCredit = playerScript.GetPlayerMoney();
-        int dealerCredit = dealerScript.GetPlayerMoney();
+        int playerCredit = playerScript.GetMoney();
+        int dealerCredit = dealerScript.GetMoney();
 
         // Player contributes
         int playerActualBet = Mathf.Min(requestedAmount, playerCredit);
         if (playerActualBet > 0)
         {
-            playerScript.AdjustMoneyPlayer(-playerActualBet);
+            playerScript.AdjustMoney(-playerActualBet);
             totalbet += playerActualBet;
         }
 
@@ -54,7 +43,7 @@ public class BetManagerScript : MonoBehaviour
         int dealerActualBet = Mathf.Min(requestedAmount, dealerCredit);
         if (dealerActualBet > 0)
         {
-            dealerScript.AdjustMoneyPlayer(-dealerActualBet);
+            dealerScript.AdjustMoney(-dealerActualBet);
             totalbet += dealerActualBet;
         }
 

@@ -1,6 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
-using System.Globalization;
 using UnityEngine;
 
 public class DeckScript : MonoBehaviour
@@ -14,7 +11,7 @@ public class DeckScript : MonoBehaviour
         GetCardValues();
     }
 
-    public int[] getRemainingCards()
+    public int[] GetRemainingCards()
     {
         return cardValues;
     }
